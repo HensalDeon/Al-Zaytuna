@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies (the site itself has none — Bootstrap is loaded from CDN)
+node_modules/
+package-lock.json
+
+# Logs
+*.log

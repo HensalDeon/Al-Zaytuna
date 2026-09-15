@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Pattern: Visit map (visitor-gateway.html · contact.html)
+   Figma "Frame 262" — full-bleed map (Google Maps iframe over the design
+   image) with one of two info panels:
+     .visit-map--strip  green location strip under the map (Visitor Gateway)
+     .visit-map--card   white contact card floating over the map (Contact)
+   ========================================================================== */
+.visit-map {
+  --visit-map-h: 360px;
+  --visit-map-ground: #d6d6d6;   /* map land colour while tiles load */
+  --visit-map-shade-from: 51.1%;
+  --visit-map-shade: 0.68;
+
+  position: relative;
+  background-color: var(--az-white);
+}
+
+.visit-map__canvas {
+  position: relative;
+  height: var(--visit-map-h);
+  overflow: hidden;
+  background-color: var(--visit-map-ground);
+}
+
+.visit-map__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.visit-map__frame {
+  border: 0;
+  filter: grayscale(1) contrast(0.92) brightness(1.04);
+  transition: opacity 0.8s var(--az-ease);
+}
+
+/* Fade the live map in over the static design image once it has loaded */
+.js .visit-map__frame {
+  opacity: 0;
+}
+
+.js .visit-map__frame.is-loaded {
+  opacity: 1;
+}
+
+.visit-map__canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) var(--visit-map-shade-from), rgba(0, 0, 0, var(--visit-map-shade)) 100%);
+  pointer-events: none;
+}
+
+/* Vertical rule with a dot at each end (Figma "Line 38" / "Line 63") */
+.visit-map__divider {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 80px;
+  background:
+    radial-gradient(circle closest-side, currentColor 90%, transparent) top center / 6px 6px no-repeat,
+    radial-gradient(circle closest-side, currentColor 90%, transparent) bottom center / 6px 6px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px calc(100% - 6px) no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   --strip: green location bar
+   -------------------------------------------------------------------------- */
+.visit-map--strip {
+  --visit-map-shade-from: 61.5%;
+  --visit-map-shade: 0.44;
+}
+
+.visit-map__strip {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem var(--az-gutter);
+  color: var(--az-white);
+  background-color: var(--az-green);
+}
+
+.visit-map__place {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.27;
+}
+
+.visit-map__place img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.visit-map__strip .visit-map__divider {
+  height: auto;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (min-width: 992px) {
+  .visit-map--strip {
+    --visit-map-h: min(49.43vw, 949px);
+  }
+
+  .visit-map__strip {
+    gap: 3rem;
+    padding: 3.5rem 5rem;
+  }
+
+  .visit-map__place {
+    gap: 2rem;
+    font-size: 1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   --card: floating contact details
+   -------------------------------------------------------------------------- */
+.visit-map--card {
+  --visit-map-h: 400px;
+}
+
+.visit-map__card-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: -4.5rem;
+  padding-inline: var(--az-gutter);
+}
+
+.visit-map__card {
+  display: grid;
+  max-width: 1262px;
+  margin-inline: auto;
+  padding: 0.5rem 1.5rem;
+  color: var(--az-ink);
+  background-color: var(--az-white);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+}
+
+.visit-map__card > .visit-map__divider {
+  display: none;
+}
+
+.visit-map__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+}
+
+.visit-map__detail:not(:first-child) {
+  border-top: 1px solid rgba(var(--az-green-rgb), 0.15);
+}
+
+.visit-map__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 0.125rem;
+}
+
+.visit-map__icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.visit-map__icon--phone img {
+  width: 19.5px;
+  height: 19.5px;
+}
+
+.visit-map__icon--clock img {
+  width: 20.83px;
+  height: 20.83px;
+}
+
+.visit-map__label {
+  font-weight: 400;
+  font-size: var(--az-fs-title);
+  line-height: 1.2;
+}
+
+.visit-map__value {
+  margin-top: 0.5rem;
+  font-size: var(--az-fs-body);
+  line-height: 1.5625;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.visit-map__value a {
+  color: inherit;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.45s var(--az-ease), color 0.3s var(--az-ease);
+}
+
+.visit-map__value a:hover,
+.visit-map__value a:focus-visible {
+  color: var(--az-green);
+  background-size: 100% 1px;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .visit-map__card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    padding-block: 1rem;
+  }
+
+  .visit-map__detail:not(:first-child) {
+    border-top: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .visit-map--card {
+    --visit-map-h: min(59.48vw, 1142px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .visit-map__card-wrap {
+    position: absolute;
+    right: 0;
+    bottom: min(4.01vw, 77px);
+    left: 0;
+    margin: 0;
+  }
+
+  .visit-map__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 1.875rem;
+    box-shadow: none;
+  }
+
+  .visit-map__card > .visit-map__divider {
+    display: block;
+    color: rgba(var(--az-green-rgb), 0.5);
+  }
+
+  .visit-map__detail {
+    gap: 2rem;
+    padding: 0;
+  }
+
+  .visit-map__detail:not(:first-child) {
+    border-top: 0;
+  }
+
+  .visit-map__detail--center {
+    align-items: center;
+  }
+
+  .visit-map__value {
+    margin-top: 1rem;
+  }
+}

@@ -1,0 +1,415 @@
+/* ==========================================================================
+   Pages: Madrassah (madrassah.html) · Souq (souq.html)
+   Blocks shared by the two campus pages only.
+
+   Contents
+   1. Hero image crop
+   2. Section shell & colour themes
+   3. Section head (title · copy · button)
+   4. Sliders (image cards · profiles) + nav tweaks
+   5. Gallery grid
+   6. Application form fields
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Hero — both pages share the prayer-rug photograph
+   -------------------------------------------------------------------------- */
+.campus-hero .az-hero__media img {
+  object-position: 50% 88%;
+}
+
+/* --------------------------------------------------------------------------
+   2. Section shell & themes
+   -------------------------------------------------------------------------- */
+.campus-section {
+  position: relative;
+  padding-block: var(--az-section-y-sm);
+}
+
+.campus-section--sand {
+  color: var(--az-green);
+  background-color: var(--az-sand);
+}
+
+.campus-section--mist {
+  color: var(--az-navy);
+  background-color: var(--az-mist);
+}
+
+.campus-section--green {
+  color: var(--az-white);
+  background-color: var(--az-green);
+}
+
+.campus-section--white {
+  color: var(--az-green);
+  background-color: var(--az-white);
+}
+
+/* --------------------------------------------------------------------------
+   3. Section head
+   Mobile: centred with a full-width button. ≥992px: left-aligned column.
+   -------------------------------------------------------------------------- */
+.campus-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.campus-head .btn-az {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .campus-head {
+    align-items: flex-start;
+    gap: 2.375rem;
+    max-width: 906px;
+    margin-bottom: clamp(3rem, 3.9vw, 4.6875rem);
+    text-align: start;
+  }
+
+  .campus-head--narrow {
+    max-width: 688px;
+  }
+
+  .campus-head--form {
+    margin-bottom: 2.375rem;
+  }
+
+  .campus-head .btn-az {
+    width: auto;
+    min-height: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Sliders
+   -------------------------------------------------------------------------- */
+.campus-slider {
+  --az-slider-gap: 1rem;
+  --az-slides: 1.12;
+}
+
+.campus-slider .az-slider__track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Nav: short thumb + long rule + two frosted round buttons */
+.campus-nav {
+  margin-top: 1.5rem;
+}
+
+.campus-nav .az-slider-nav__buttons {
+  gap: 1.25rem;
+  margin-left: 0.8125rem;
+}
+
+.campus-nav .az-round-btn {
+  background-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 4px 8.9px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(3.1px);
+  backdrop-filter: blur(3.1px);
+}
+
+.campus-nav .az-round-btn:hover:not(:disabled) {
+  background-color: var(--az-white);
+}
+
+@media (min-width: 992px) {
+  .campus-nav .az-slider-nav__buttons {
+    gap: 2.6875rem;
+  }
+}
+
+/* 4a. Image card — photo, bottom fade, title/copy/button pinned bottom-left */
+.campus-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: var(--campus-card-ratio, 353 / 420);
+  height: 100%;
+  padding: clamp(1.5rem, 1.08rem + 1.7vw, 3.125rem);
+  overflow: hidden;
+  color: var(--az-white);
+  background-color: var(--az-green);
+}
+
+.campus-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.campus-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--az-ease);
+}
+
+.campus-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) var(--campus-fade-from, 25%),
+    rgba(0, 0, 0, 0.6) var(--campus-fade-to, 100%)
+  );
+  pointer-events: none;
+}
+
+.campus-card:hover .campus-card__media img {
+  transform: scale(1.05);
+}
+
+.campus-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.campus-card__title {
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 1.428rem + 1.31vw, 3rem); /* 28 → 48 */
+  line-height: 1.05;
+}
+
+@media (min-width: 992px) {
+  .campus-card__body {
+    gap: 1.3125rem;
+  }
+
+  .campus-card__body .btn-az {
+    min-height: 44px;
+  }
+}
+
+/* Cards that are only partly in view fade back (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  @media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+    .campus-slider--peek .az-slider__track > * {
+      animation: campus-peek linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes campus-peek {
+  entry 0% { opacity: 0.3; }
+  entry 100% { opacity: 1; }
+  exit 0% { opacity: 1; }
+  exit 100% { opacity: 0.3; }
+}
+
+/* 4b. Profile — round portrait, name, role, copy, text link */
+.campus-slider--profiles {
+  --az-slides: 1.4;
+  --az-slider-gap: 1.5rem;
+}
+
+.campus-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.campus-profile__photo {
+  width: 134px;
+  height: 143px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.campus-profile__name {
+  font-weight: 500;
+  font-size: var(--az-fs-title);
+  line-height: 1.2;
+}
+
+.campus-profile__role {
+  opacity: 0.6;
+}
+
+.campus-slider--profiles .campus-nav {
+  margin-top: 2rem;
+}
+
+@media (min-width: 576px) {
+  .campus-slider--profiles {
+    --az-slides: 2.4;
+  }
+}
+
+@media (min-width: 992px) {
+  .campus-slider--profiles {
+    --az-slides: 3;
+    --az-slider-gap: clamp(2rem, 5.21vw, 6.25rem);
+  }
+
+  .campus-slider--profiles .campus-nav {
+    margin-top: clamp(3rem, 3.9vw, 4.6875rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .campus-slider--profiles {
+    --az-slides: 4;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Gallery — 2 wide + 3 narrow on desktop; 1 + 2 + 2 on mobile
+   -------------------------------------------------------------------------- */
+.campus-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campus-gallery__item {
+  aspect-ratio: 170 / 150;
+}
+
+.campus-gallery__item:first-child {
+  grid-column: span 2;
+  aspect-ratio: 353 / 200;
+}
+
+@media (min-width: 992px) {
+  .campus-gallery {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(1.25rem, 1.67vw, 2rem);
+  }
+
+  .campus-gallery__item,
+  .campus-gallery__item:first-child {
+    grid-column: span 2;
+    height: clamp(12rem, 15.73vw, 18.875rem);
+    aspect-ratio: auto;
+  }
+
+  .campus-gallery__item:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Application form — boxed fields
+   -------------------------------------------------------------------------- */
+.campus-form {
+  --campus-field-bg: var(--az-white);
+  --campus-error: #e3867a;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.campus-form__row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.campus-form__phone {
+  display: flex;
+  gap: 1rem;
+}
+
+.campus-form__phone > .campus-form__field {
+  flex: 1;
+  min-width: 0;
+}
+
+.campus-form__prefix {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-inline: 1.5rem;
+  font-size: 1rem;
+  color: var(--az-green);
+  background-color: var(--campus-field-bg);
+}
+
+.campus-input {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  font-family: var(--az-font-body);
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--az-green);
+  background-color: var(--campus-field-bg);
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transition: border-color 0.3s var(--az-ease), background-color 0.3s var(--az-ease);
+}
+
+.campus-input::placeholder {
+  color: var(--az-green);
+  opacity: 1;
+}
+
+.campus-input:focus {
+  outline: 2px solid var(--az-olive);
+  outline-offset: 0;
+}
+
+select.campus-input {
+  padding-right: 3rem;
+  background-image: url("../../images/icons/icon-caret-down.svg");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 18px 10.5px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.was-validated .campus-input:invalid {
+  border-color: var(--campus-error);
+}
+
+.campus-form .btn-az {
+  width: 100%;
+  min-height: 44px;
+}
+
+.campus-form .az-form-status {
+  margin-top: -0.5rem;
+}
+
+@media (min-width: 576px) {
+  .campus-form__row--split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .campus-form,
+  .campus-form__row {
+    gap: 2.375rem;
+  }
+
+  .campus-input {
+    height: 2.5rem;
+  }
+}

@@ -1,0 +1,1493 @@
+/* ==========================================================================
+   AlZaytuna Complex — Components
+   Reusable UI shared by every page. Page-only styles live in css/pages/.
+
+   Contents
+   1.  Buttons & links
+   2.  Site header & primary navigation
+   3.  Hero
+   4.  Intro block
+   5.  Split feature section
+   6.  Carousel controls & progress
+   7.  Scroll slider
+   8.  Cards
+   9.  Forms
+   10. Site footer
+   11. Chat widget
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Buttons & links
+   -------------------------------------------------------------------------- */
+.btn-az {
+  --az-btn-bg: var(--az-green);
+  --az-btn-fg: var(--az-sand);
+  --az-btn-border: transparent;
+  --az-btn-fill: var(--az-olive);
+  --az-btn-fg-hover: var(--az-sand);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375em;
+  min-height: 40px;
+  padding: 0.5rem 1.5rem;
+  overflow: hidden;
+  font-family: var(--az-font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--az-btn-fg);
+  background-color: var(--az-btn-bg);
+  border: 1px solid var(--az-btn-border);
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.4s var(--az-ease), border-color 0.4s var(--az-ease);
+}
+
+.btn-az::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--az-btn-fill);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s var(--az-ease-inout);
+}
+
+.btn-az:hover,
+.btn-az:focus-visible {
+  color: var(--az-btn-fg-hover);
+}
+
+.btn-az:hover::before,
+.btn-az:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.btn-az__arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--az-ease);
+}
+
+.btn-az:hover .btn-az__arrow,
+.btn-az:focus-visible .btn-az__arrow {
+  transform: translateX(4px);
+}
+
+.btn-az--light {
+  --az-btn-bg: var(--az-sand);
+  --az-btn-fg: var(--az-green);
+  --az-btn-fill: var(--az-white);
+  --az-btn-fg-hover: var(--az-green);
+}
+
+.btn-az--navy {
+  --az-btn-bg: var(--az-navy);
+  --az-btn-fg: var(--az-white);
+  --az-btn-fill: var(--az-green);
+  --az-btn-fg-hover: var(--az-white);
+}
+
+.btn-az--white {
+  --az-btn-bg: var(--az-white);
+  --az-btn-fg: var(--az-green);
+  --az-btn-fill: var(--az-sand);
+  --az-btn-fg-hover: var(--az-green);
+}
+
+.btn-az--outline {
+  --az-btn-bg: transparent;
+  --az-btn-fg: var(--az-olive);
+  --az-btn-border: var(--az-olive);
+  --az-btn-fill: var(--az-olive);
+  --az-btn-fg-hover: var(--az-sand);
+
+  font-family: var(--az-font-arabic);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.btn-az--lg {
+  min-height: 48px;
+  padding-inline: 1.75rem;
+}
+
+.btn-az--block {
+  width: 100%;
+}
+
+/* Inline text link with an arrow and an underline that draws in */
+.az-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: inherit;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--az-ease), color 0.3s var(--az-ease);
+}
+
+.az-link:hover,
+.az-link:focus-visible {
+  color: inherit;
+  background-size: 100% 1px;
+}
+
+.az-link:hover .btn-az__arrow,
+.az-link:focus-visible .btn-az__arrow {
+  transform: translateX(4px);
+}
+
+/* Image zoom on hover — put on the element wrapping the <img> */
+.az-zoom img {
+  transition: transform 1.2s var(--az-ease);
+}
+
+.az-zoom:hover img,
+a:hover > .az-zoom img,
+a:focus-visible > .az-zoom img {
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   2. Site header & primary navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1030;
+  transition: transform 0.5s var(--az-ease);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+.site-header__bar {
+  position: relative;
+  z-index: 2;
+  background-color: var(--az-green);
+  transition: box-shadow 0.4s var(--az-ease);
+}
+
+.site-header.is-scrolled .site-header__bar {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--az-header-h);
+}
+
+.site-header__brand {
+  display: block;
+  flex-shrink: 0;
+}
+
+.site-header__brand img {
+  width: 136px;
+  height: auto;
+}
+
+.site-header__toggle {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 0;
+  font-family: var(--az-font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--az-sand);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.site-header__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 12px;
+}
+
+.site-header__icon svg {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s var(--az-ease), transform 0.45s var(--az-ease);
+}
+
+.site-header__icon .icon-close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.site-header.is-open .site-header__icon .icon-menu {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.site-header.is-open .site-header__icon .icon-close {
+  opacity: 1;
+  transform: none;
+}
+
+.site-header__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.site-header__actions {
+  display: none;
+}
+
+/* Mobile: full-screen panel below the bar */
+.site-nav {
+  position: fixed;
+  top: var(--az-header-h);
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--az-header-h));
+  background-color: var(--az-green);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path 0.7s var(--az-ease-inout), visibility 0s linear 0.7s;
+}
+
+.site-header.is-open .site-nav {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.7s var(--az-ease-inout), visibility 0s;
+}
+
+.site-nav__inner {
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem var(--az-gutter) 2.5rem;
+  border-top: 1px solid rgba(var(--az-sand-rgb), 0.12);
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__item {
+  border-bottom: 1px solid rgba(var(--az-sand-rgb), 0.12);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  padding: 1rem 0;
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--az-sand);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--az-ease), transform 0.5s var(--az-ease), color 0.3s var(--az-ease);
+}
+
+.site-header.is-open .site-nav__link {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 45ms + 200ms), calc(var(--i, 0) * 45ms + 200ms), 0s;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible,
+.site-nav__link[aria-current="page"] {
+  color: var(--az-white);
+}
+
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.6rem;
+  height: 1px;
+  background-color: var(--az-olive);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s var(--az-ease);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after,
+.site-nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.site-nav__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.site-nav__actions .btn-az--outline {
+  --az-btn-fg: var(--az-sand);
+  --az-btn-border: rgba(var(--az-sand-rgb), 0.5);
+}
+
+.site-nav__actions .btn-az:not(.btn-az--outline) {
+  --az-btn-bg: var(--az-sand);
+  --az-btn-fg: var(--az-green);
+  --az-btn-fill: var(--az-white);
+  --az-btn-fg-hover: var(--az-green);
+}
+
+@media (min-width: 992px) {
+  .site-header__bar {
+    background-color: var(--az-sand);
+  }
+
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .site-header__toggle {
+    order: 0;
+    justify-self: start;
+    color: var(--az-green);
+  }
+
+  .site-header__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .site-header__brand img {
+    width: 181px;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 24px;
+  }
+
+  /* Desktop: black bar that slides down under the header */
+  .site-nav {
+    position: relative;
+    top: auto;
+    height: auto;
+    display: grid;
+    grid-template-rows: 0fr;
+    background-color: var(--az-ink);
+    clip-path: none;
+    transition: grid-template-rows 0.6s var(--az-ease-inout), visibility 0s linear 0.6s;
+  }
+
+  .site-header.is-open .site-nav {
+    grid-template-rows: 1fr;
+    clip-path: none;
+    transition: grid-template-rows 0.6s var(--az-ease-inout), visibility 0s;
+  }
+
+  .site-nav__inner {
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: clamp(1.5rem, -1.51rem + 6.47vw, 6.25rem);
+    row-gap: 0.5rem;
+    padding: 1.25rem var(--az-gutter);
+  }
+
+  .site-nav__item {
+    border: 0;
+  }
+
+  .site-nav__link {
+    padding: 0.25rem 0;
+    font-family: var(--az-font-body);
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--az-sand);
+    transform: translateY(-8px);
+  }
+
+  .site-nav__link::after {
+    bottom: -2px;
+  }
+
+  .site-nav__actions {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero
+   Full-viewport image with centred copy on a blurred backdrop.
+   -------------------------------------------------------------------------- */
+.az-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: calc(var(--az-header-h) + 3rem) var(--az-gutter) 7rem;
+  overflow: hidden;
+  color: var(--az-on-dark);
+  text-align: center;
+  background-color: var(--az-green);
+}
+
+.az-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.az-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.az-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, var(--az-overlay, 0.2));
+  pointer-events: none;
+}
+
+.az-hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 0.68rem + 1.31vw, 1.875rem);
+  width: 100%;
+  max-width: 961px;
+}
+
+.az-hero__content::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem -1rem;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.az-hero__eyebrow {
+  font-weight: 500;
+  font-size: var(--az-fs-hero-eyebrow);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.az-hero__title {
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: var(--az-fs-display);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.az-hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(3rem, 2.36rem + 2.62vw, 5.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-weight: 500;
+  font-size: clamp(0.75rem, 0.718rem + 0.131vw, 0.875rem);
+  color: var(--az-sand);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.az-hero__scroll:hover {
+  color: var(--az-white);
+}
+
+.az-hero__scroll img {
+  width: 14px;
+  height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Intro block — centred title, divider, copy (e.g. "Our History")
+   -------------------------------------------------------------------------- */
+.az-intro {
+  padding-block: var(--az-section-y-sm);
+  background-color: var(--az-sand);
+}
+
+.az-intro__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 1.1rem + 1.6vw, 3rem);
+  max-width: 612px;
+  margin-inline: auto;
+}
+
+.az-intro__title {
+  text-align: center;
+}
+
+.az-intro__text {
+  align-self: stretch;
+}
+
+/* --------------------------------------------------------------------------
+   5. Split feature section
+   Solid background, image pinned to one side and bottom, copy on the other.
+   -------------------------------------------------------------------------- */
+.az-split {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--az-section-y-sm);
+  text-align: center;
+}
+
+.az-split__content {
+  padding-inline: var(--az-gutter);
+}
+
+.az-split__icon {
+  margin: 0 auto var(--az-icon-gap);
+}
+
+.az-split__eyebrow {
+  margin-bottom: 1.5rem;
+}
+
+.az-split__title {
+  margin-bottom: 1.75rem;
+}
+
+.az-split__text {
+  margin-bottom: 2.5rem;
+}
+
+.az-split__content .btn-az {
+  width: 100%;
+}
+
+.az-split__media {
+  height: 388px;
+  margin-top: 3.125rem;
+}
+
+.az-split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 992px) {
+  .az-split {
+    display: flex;
+    align-items: center;
+    min-height: min(56.25vw, 1080px);
+    padding-block: var(--az-section-y-sm);
+    text-align: start;
+  }
+
+  .az-split__media {
+    position: absolute;
+    bottom: 0;
+    width: 35.42%;
+    height: 76.2%;
+    margin: 0;
+  }
+
+  .az-split--media-start .az-split__media {
+    left: 0;
+  }
+
+  .az-split--media-end .az-split__media {
+    right: 0;
+  }
+
+  .az-split__content {
+    position: relative;
+    padding: 0;
+  }
+
+  .az-split--media-start .az-split__content {
+    width: calc(100% - 49.01% - var(--az-gutter));
+    max-width: 779px;
+    margin-left: 49.01%;
+  }
+
+  .az-split--media-end .az-split__content {
+    width: calc(64.58% - 11.77% - 3rem);
+    max-width: 715px;
+    margin-left: 11.77%;
+  }
+
+  .az-split__icon {
+    margin-left: 0;
+  }
+
+  .az-split__content .btn-az {
+    width: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Carousel controls & progress (Bootstrap carousel companions)
+   -------------------------------------------------------------------------- */
+.az-diamond-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-family: var(--az-font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  color: var(--az-green);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.az-diamond-btn::before {
+  content: "";
+  position: absolute;
+  width: 70.7%;
+  height: 70.7%;
+  background-color: var(--az-sand);
+  transform: rotate(45deg);
+  transition: transform 0.5s var(--az-ease), background-color 0.3s var(--az-ease);
+}
+
+.az-diamond-btn > span {
+  position: relative;
+  transition: transform 0.4s var(--az-ease);
+}
+
+.az-diamond-btn:hover::before,
+.az-diamond-btn:focus-visible::before {
+  background-color: var(--az-white);
+  transform: rotate(135deg);
+}
+
+.az-diamond-btn[data-direction="prev"]:hover > span {
+  transform: translateX(-3px);
+}
+
+.az-diamond-btn[data-direction="next"]:hover > span {
+  transform: translateX(3px);
+}
+
+.az-diamond-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+@media (min-width: 992px) {
+  .az-diamond-btn {
+    width: 57px;
+    height: 57px;
+    font-size: 1.25rem;
+  }
+}
+
+/* Olive progress bar sitting on a thin rule; driven by main.js */
+.az-progress {
+  position: relative;
+  height: 5px;
+}
+
+.az-progress::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: rgba(var(--az-olive-rgb), 0.5);
+}
+
+.az-progress__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / var(--az-progress-count, 1));
+  height: 100%;
+  background-color: var(--az-olive);
+  transform: translateX(calc(100% * var(--az-progress-index, 0)));
+  transition: transform 0.7s var(--az-ease-inout);
+}
+
+/* --------------------------------------------------------------------------
+   7. Scroll slider — native scroll-snap track with optional nav (main.js)
+   Markup: [data-az-slider] > [data-az-slider-track] > slides
+   -------------------------------------------------------------------------- */
+.az-slider {
+  --az-slider-gap: 24px;
+  --az-slides: 1;
+  position: relative;
+}
+
+.az-slider__track {
+  /* Vertical room for card hover lift + shadow, cancelled by negative margins
+     so layout is unchanged. Kept ≤ .az-slider-nav's margin-top so it never
+     overlaps the arrows. */
+  --az-slider-bleed-top: 8px;
+  --az-slider-bleed-bottom: 32px;
+
+  display: flex;
+  gap: var(--az-slider-gap);
+  margin-block: calc(-1 * var(--az-slider-bleed-top)) calc(-1 * var(--az-slider-bleed-bottom));
+  padding-block: var(--az-slider-bleed-top) var(--az-slider-bleed-bottom);
+  overflow-x: auto;
+  /* overflow-x alone forces overflow-y to auto, which made tracks scroll vertically */
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.az-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.az-slider__track > * {
+  flex: 0 0 calc((100% - (var(--az-slides) - 1) * var(--az-slider-gap)) / var(--az-slides));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.az-slider__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+.az-slider__track.is-dragging a,
+.az-slider__track.is-dragging img {
+  pointer-events: none;
+}
+
+.az-slider-nav {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 48px;
+  margin-top: 2rem;
+}
+
+.az-slider-nav__track {
+  position: relative;
+  flex: 1;
+  height: 1px;
+}
+
+.az-slider-nav__track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0.35;
+}
+
+.az-slider-nav__thumb {
+  position: absolute;
+  top: -0.5px;
+  left: var(--az-thumb-offset, 0%);
+  width: var(--az-thumb-size, 100%);
+  height: 2px;
+  background-color: currentColor;
+  transition: left 0.25s var(--az-ease), width 0.25s var(--az-ease);
+}
+
+.az-slider-nav__buttons {
+  display: flex;
+  gap: 1rem;
+  margin-left: 1.5rem;
+}
+
+.az-round-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background-color: var(--az-white);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 4.45px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.4s var(--az-ease), background-color 0.3s var(--az-ease), opacity 0.3s;
+}
+
+.az-round-btn img {
+  width: 10px;
+  height: 18px;
+}
+
+.az-round-btn[data-direction="prev"] img {
+  transform: rotate(180deg);
+}
+
+.az-round-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.az-round-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Frosted variant for photography or tinted backgrounds */
+.az-round-btn--glass {
+  background-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 4px 8.9px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(3.1px);
+  backdrop-filter: blur(3.1px);
+}
+
+.az-round-btn--glass:hover:not(:disabled) {
+  background-color: var(--az-white);
+}
+
+@media (min-width: 992px) {
+  .az-slider-nav__buttons {
+    gap: 43px;
+    margin-left: 13px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Cards
+   -------------------------------------------------------------------------- */
+
+/* 8a. Feature card — icon, heading, muted copy on white */
+.az-feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--az-white);
+  transition: transform 0.5s var(--az-ease), box-shadow 0.5s var(--az-ease);
+}
+
+.az-feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.az-feature-card__icon {
+  width: 70px;
+  height: 70px;
+}
+
+.az-feature-card__text {
+  opacity: 0.5;
+}
+
+/* 8b. News card
+   Mobile: image, meta, title, full-width button.
+   ≥992px: --featured overlays the copy; --compact sits image | copy. */
+.news-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: var(--az-green);
+}
+
+.news-card__media {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.news-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-top: 1.875rem;
+}
+
+.news-card__meta {
+  font-size: 0.75rem;
+}
+
+.news-card__title {
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.news-card__title a {
+  color: inherit;
+}
+
+/* Card call-to-action: full-width button on mobile, arrow text link ≥992px */
+.az-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375em;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--az-sand);
+  background-color: var(--az-green);
+  transition: background-color 0.35s var(--az-ease), color 0.35s var(--az-ease);
+}
+
+.az-cta:hover,
+.az-cta:focus-visible {
+  color: var(--az-sand);
+  background-color: var(--az-olive);
+}
+
+.az-cta:hover .btn-az__arrow {
+  transform: translateX(4px);
+}
+
+@media (min-width: 992px) {
+  .az-cta {
+    width: auto;
+    min-height: 0;
+    margin-top: 0.25rem;
+    color: inherit;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.45s var(--az-ease);
+  }
+
+  .az-cta:hover,
+  .az-cta:focus-visible {
+    color: inherit;
+    background-color: transparent;
+    background-size: 100% 1px;
+  }
+
+  .news-card--featured .news-card__media {
+    aspect-ratio: 860 / 556;
+    height: 100%;
+  }
+
+  .news-card--featured .news-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 55%);
+    pointer-events: none;
+  }
+
+  .news-card--featured .news-card__body {
+    position: absolute;
+    left: 50px;
+    bottom: 50px;
+    max-width: 349px;
+    padding: 0;
+    color: var(--az-sand);
+  }
+
+  .news-card--featured .news-card__meta {
+    font-size: 0.875rem;
+  }
+
+  .news-card--compact {
+    display: grid;
+    grid-template-columns: 361fr 349fr;
+    align-items: center;
+    gap: 50px;
+  }
+
+  .news-card--compact .news-card__media {
+    aspect-ratio: 361 / 253;
+  }
+
+  .news-card--compact .news-card__body {
+    padding: 0 0 1.5rem;
+    border-bottom: 1px solid var(--az-taupe);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Forms — underlined fields
+   -------------------------------------------------------------------------- */
+.az-field {
+  position: relative;
+}
+
+.az-field__input {
+  display: block;
+  width: 100%;
+  padding: 0 0 0.5rem;
+  font-family: var(--az-font-body);
+  font-size: 1rem;
+  line-height: 1.3;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--az-taupe);
+  border-radius: 0;
+  transition: border-color 0.3s var(--az-ease);
+}
+
+.az-field__input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.az-field__input:focus {
+  outline: 0;
+  border-color: currentColor;
+}
+
+.was-validated .az-field__input:invalid {
+  border-color: #e3867a;
+}
+
+.az-form-status {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.az-form-status:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   10. Site footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  color: var(--az-on-dark);
+  background-color: var(--az-teal);
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.site-footer__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(5.75rem, 5.4rem + 1.44vw, 7.5rem) clamp(3.5rem, 2.86rem + 2.62vw, 6rem);
+  text-align: center;
+}
+
+.site-footer__emblem {
+  width: 50px;
+  height: 49px;
+  margin-bottom: clamp(2.5rem, 2.36rem + 0.6vw, 3.125rem);
+}
+
+.site-footer__title {
+  margin-bottom: 1.25rem;
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--az-sand);
+  text-wrap: balance;
+}
+
+.site-footer__lead {
+  max-width: 500px;
+  font-size: 1rem;
+}
+
+.site-footer__col {
+  padding: 30px var(--az-gutter);
+  border-top: 1px solid var(--az-teal-line);
+}
+
+.site-footer__heading {
+  font-size: 0.75rem;
+}
+
+.site-footer__toggle,
+.site-footer__heading--static {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  font-family: var(--az-font-body);
+  font-weight: 500;
+  font-size: inherit;
+  line-height: 1.2;
+  text-align: start;
+  text-transform: uppercase;
+  color: var(--az-taupe);
+  background: none;
+  border: 0;
+}
+
+.site-footer__chevron {
+  width: 6px;
+  height: 9px;
+  transform: rotate(90deg);
+  transition: transform 0.4s var(--az-ease);
+}
+
+.site-footer__col.is-collapsed .site-footer__chevron {
+  transform: rotate(-90deg);
+}
+
+.site-footer__panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.5s var(--az-ease-inout);
+}
+
+.site-footer__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.site-footer__col.is-collapsed .site-footer__panel {
+  grid-template-rows: 0fr;
+}
+
+.site-footer__panel-body {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.75rem;
+}
+
+.site-footer__address {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.site-footer__desc {
+  max-width: 309px;
+  margin-top: 1.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.site-footer__email {
+  margin-top: 0.875rem;
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--az-taupe) !important;
+}
+
+.site-footer__email:hover {
+  color: var(--az-sand) !important;
+}
+
+.site-footer__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+  gap: 14px 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__links a {
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 18px;
+  color: var(--az-sand);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--az-ease), color 0.3s;
+}
+
+.site-footer__links a:hover {
+  color: var(--az-white);
+  background-size: 100% 1px;
+}
+
+.site-footer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 490px;
+  padding-top: 1.75rem;
+}
+
+.site-footer__form .btn-az {
+  width: 100%;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 50px var(--az-gutter) 100px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 18px;
+  color: var(--az-taupe);
+  text-align: center;
+  border-top: 1px solid var(--az-teal-line);
+}
+
+.site-footer__cell--copy { order: 1; }
+.site-footer__cell--legal { order: 2; }
+.site-footer__cell--social { order: 3; margin-top: 0.5rem; }
+
+.site-footer__legal:hover {
+  color: var(--az-sand) !important;
+}
+
+.site-footer__social {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--az-teal-deep);
+  transition: background-color 0.3s var(--az-ease), transform 0.4s var(--az-ease);
+}
+
+.site-footer__social a:hover {
+  background-color: var(--az-olive);
+  transform: translateY(-3px);
+}
+
+.site-footer__aerial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(393px, 31.15vw, 598px);   /* square on phones → 598px at 1920 */
+  overflow: hidden;
+  border-top: 1px solid var(--az-teal-line);
+}
+
+.site-footer__aerial::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.site-footer__aerial-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.site-footer__aerial .btn-az {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 992px) {
+  .site-footer__heading {
+    font-size: 0.875rem;
+  }
+
+  .site-footer__grid,
+  .site-footer__bottom {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer__grid {
+    border-top: 1px solid var(--az-teal-line);
+  }
+
+  .site-footer__col {
+    padding: 50px;
+    border-top: 0;
+  }
+
+  .site-footer__col + .site-footer__col {
+    border-left: 1px solid var(--az-teal-line);
+  }
+
+  .site-footer__col:first-child {
+    padding-left: var(--az-gutter);
+  }
+
+  .site-footer__col:last-child {
+    padding-right: var(--az-gutter);
+  }
+
+  .site-footer__toggle {
+    pointer-events: none;
+  }
+
+  .site-footer__chevron {
+    display: none;
+  }
+
+  .site-footer__col.is-collapsed .site-footer__panel {
+    grid-template-rows: 1fr;
+  }
+
+  .site-footer__col--visit .site-footer__panel,
+  .site-footer__col--visit .site-footer__panel-inner,
+  .site-footer__col--visit .site-footer__panel-body {
+    height: 100%;
+  }
+
+  .site-footer__col--visit {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-footer__col--visit .site-footer__panel {
+    flex: 1;
+  }
+
+  .site-footer__panel-body {
+    padding-top: 1.875rem;
+  }
+
+  .site-footer__address {
+    font-size: 1.5rem;
+  }
+
+  .site-footer__desc {
+    margin-top: auto;
+    padding-top: 2.5rem;
+    font-size: 1.125rem;
+  }
+
+  .site-footer__links {
+    grid-template-columns: repeat(2, minmax(0, 257px));
+    column-gap: 0;
+  }
+
+  .site-footer__form {
+    gap: 2.25rem;
+  }
+
+  .site-footer__form .btn-az {
+    align-self: flex-start;
+    width: auto;
+    min-width: 180px;
+  }
+
+  .site-footer__bottom {
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    text-align: start;
+  }
+
+  .site-footer__cell {
+    display: flex;
+    align-items: center;
+    min-height: 100px;
+    padding: 0 50px;
+    order: 0 !important;
+    margin: 0 !important;
+  }
+
+  .site-footer__cell + .site-footer__cell {
+    border-left: 1px solid var(--az-teal-line);
+  }
+
+  .site-footer__cell--social {
+    padding-left: var(--az-gutter);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Chat widget
+   -------------------------------------------------------------------------- */
+.az-chat {
+  position: fixed;
+  right: clamp(1.25rem, 0.9rem + 1.4vw, 2.5rem);
+  bottom: clamp(1.25rem, 0.9rem + 1.4vw, 2.5rem);
+  z-index: 1020;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  color: var(--az-sand);
+  background-color: var(--az-green);
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(var(--az-green-rgb), 0.35);
+  transition: transform 0.4s var(--az-ease), background-color 0.3s var(--az-ease);
+}
+
+.az-chat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--az-green);
+  animation: az-pulse 2.6s var(--az-ease) infinite;
+}
+
+.az-chat:hover,
+.az-chat:focus-visible {
+  color: var(--az-sand);
+  background-color: var(--az-olive);
+  transform: translateY(-3px);
+}
+
+.az-chat svg {
+  width: 25px;
+  height: 25px;
+}
