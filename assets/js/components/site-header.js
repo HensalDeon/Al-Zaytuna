@@ -11,8 +11,8 @@
   const NAV_ITEMS = [
     { id: 'about', label: 'About', href: 'about.html' },
     { id: 'mosque', label: 'Mosque', href: 'mosque.html' },
-    { id: 'madrassah', label: 'Madrassah', href: 'madrassah.html' },
     { id: 'souq', label: 'Souq', href: 'souq.html' },
+    { id: 'madrassah', label: 'Madrassah', href: 'madrassah.html' },
     { id: 'library', label: 'Library', href: 'library.html' },
     { id: 'news', label: 'News & Events', href: 'news-events.html' },
     { id: 'visitor-gateway', label: 'Visitor Gateway', href: 'visitor-gateway.html' },
