@@ -9,8 +9,8 @@
 
   const QUICK_LINKS = [
     { label: 'Mosque', href: 'mosque.html' },
-    { label: 'Madrassah', href: 'madrassah.html' },
     { label: 'Souq', href: 'souq.html' },
+    { label: 'Madrassah', href: 'madrassah.html' },
     { label: 'Plan your visit', href: 'visitor-gateway.html' },
     { label: 'About us', href: 'about.html' },
     { label: 'Library', href: 'library.html' },
