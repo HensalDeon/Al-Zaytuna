@@ -13,11 +13,13 @@
 }
 
 .home-vision__content {
-  padding: var(--az-section-y-sm) var(--az-gutter) 3.125rem;
+  padding: var(--az-section-y) var(--az-gutter) 3.125rem;
 }
 
 .home-vision__title {
-  margin-block: 1.5rem 2.5rem;
+  margin-block: 1.5rem 2rem;
+  text-wrap: wrap;
+  font-size: clamp(3rem, 2.742rem + 1.048vw, 4rem);   /* 48 → 64 */
 }
 
 .home-vision__media {
@@ -350,7 +352,7 @@
   content: "";
   order: 4;
   height: 1px;
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
   background-color: var(--az-taupe);
 }
 
@@ -410,6 +412,7 @@
    ≥992px: featured story + two compact stories.
    -------------------------------------------------------------------------- */
 .home-news {
+  padding-block: 7.8125rem 8.25rem;   /* Figma mobile: 125 above the title, 132 below the card */
   background-color: var(--az-white);
 }
 
@@ -461,8 +464,17 @@
     scroll-snap-type: none;
   }
 
+  /* DOM order is mobile-first (compact stories lead, as in the Figma mobile
+     frame); desktop places the featured story back in the left column. */
   .home-news__grid > .news-card--featured {
+    grid-column: 1;
+    grid-row: 1;
     height: 100%;
+  }
+
+  .home-news__list {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .home-news__grid > .news-card--featured .news-card__media {

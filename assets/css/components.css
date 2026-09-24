@@ -581,8 +581,10 @@ a:focus-visible > .az-zoom img {
    -------------------------------------------------------------------------- */
 .az-split {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  padding-top: var(--az-section-y-sm);
+  padding-top: var(--az-section-y);
   text-align: center;
 }
 
@@ -611,6 +613,7 @@ a:focus-visible > .az-zoom img {
 }
 
 .az-split__media {
+  order: 1;
   height: 388px;
   margin-top: 3.125rem;
 }
@@ -624,6 +627,7 @@ a:focus-visible > .az-zoom img {
 @media (min-width: 992px) {
   .az-split {
     display: flex;
+    flex-direction: row;
     align-items: center;
     min-height: min(56.25vw, 1080px);
     padding-block: var(--az-section-y-sm);
@@ -1111,7 +1115,9 @@ a:focus-visible > .az-zoom img {
   background-color: var(--az-teal);
 }
 
-.site-footer a {
+/* Buttons keep their own colours — .site-footer a used to win over .btn-az
+   and painted the aerial CTA's label white on sand. */
+.site-footer a:not(.btn-az) {
   color: inherit;
 }
 
@@ -1449,6 +1455,38 @@ a:focus-visible > .az-zoom img {
 
   .site-footer__cell--social {
     padding-left: var(--az-gutter);
+  }
+}
+
+/* Mobile footer rhythm, measured against the Figma mobile frame */
+@media (max-width: 991.98px) {
+  .site-footer__intro {
+    padding-block: 5.8125rem 2.375rem;   /* 93 / 38 */
+  }
+
+  .site-footer__emblem {
+    margin-bottom: 3.1875rem;            /* 51 */
+  }
+
+  .site-footer__title {
+    margin-bottom: 2.375rem;             /* 38 */
+  }
+
+  .site-footer__desc {
+    margin-top: 3.4375rem;               /* 55 under the address */
+  }
+
+  .site-footer__form {
+    gap: 2.5rem;                         /* 40 between fields */
+    padding-top: 2.8125rem;              /* 45 under the heading */
+  }
+
+  .site-footer__col:last-child {
+    padding-bottom: 50px;                /* 50 under the subscribe button */
+  }
+
+  .site-footer__cell--social {
+    margin-top: 1.375rem;                /* 60 under the privacy link */
   }
 }
 
