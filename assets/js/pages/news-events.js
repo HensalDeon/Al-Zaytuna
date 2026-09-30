@@ -169,7 +169,8 @@
         swapItems(list, () => apply(true));
 
         if (list.getBoundingClientRect().top < 0) {
-          list.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+          if (window.lenis) window.lenis.scrollTo(list);
+          else list.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
         }
       };
 

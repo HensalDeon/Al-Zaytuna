@@ -6,6 +6,7 @@
  * are rendered by the time this runs.
  *
  * Modules
+ *   initSmoothScroll      Lenis smooth scrolling (CDN, skipped for reduced motion)
  *   initHeader            menu toggle, scroll state, hide-on-scroll
  *   initReveal            IntersectionObserver-driven [data-reveal]
  *   initParallax          rAF-throttled [data-parallax]
@@ -20,6 +21,30 @@
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 992px)');
+
+  /* ------------------------------------------------------------------------
+     Smooth scrolling (Lenis)
+     Skipped for reduced motion and when the CDN did not load. Lenis writes
+     window.scrollY every frame, so the scroll listeners below are unchanged.
+     ------------------------------------------------------------------------ */
+  function initSmoothScroll() {
+    if (reducedMotion.matches || !window.Lenis) return;
+
+    window.lenis = new window.Lenis({ autoRaf: true });
+
+    // Sideways swipes scroll the carousel track, vertical ones still scroll the page
+    document.querySelectorAll('[data-az-slider-track]').forEach((track) => {
+      track.setAttribute('data-lenis-prevent-horizontal', '');
+    });
+
+    // Bootstrap's own scroll lock does not stop Lenis behind an overlay
+    ['show.bs.modal', 'show.bs.offcanvas'].forEach((event) => {
+      document.addEventListener(event, () => window.lenis.stop());
+    });
+    ['hidden.bs.modal', 'hidden.bs.offcanvas'].forEach((event) => {
+      document.addEventListener(event, () => window.lenis.start());
+    });
+  }
 
   /* ------------------------------------------------------------------------
      Header
@@ -41,7 +66,13 @@
       toggle.setAttribute('aria-expanded', String(open));
       label.textContent = open ? 'Close' : 'Menu';
       nav.toggleAttribute('inert', !open);
-      root.classList.toggle('az-scroll-locked', open && !desktop.matches);
+
+      const lockScroll = open && !desktop.matches;
+      root.classList.toggle('az-scroll-locked', lockScroll);
+      if (window.lenis) {
+        if (lockScroll) window.lenis.stop();
+        else window.lenis.start();
+      }
       if (open) header.classList.remove('is-hidden');
     };
 
@@ -338,6 +369,7 @@
     });
   }
 
+  initSmoothScroll();
   initHeader();
   initReveal();
   initParallax();

@@ -83,6 +83,11 @@ html {
   scroll-padding-top: var(--az-header-h);
 }
 
+/* Lenis drives the page itself; native smooth scrolling would fight it */
+html.lenis {
+  scroll-behavior: auto;
+}
+
 body {
   font-variation-settings: "wdth" 100;
   line-height: 1.45;

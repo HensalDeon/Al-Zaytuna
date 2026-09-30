@@ -59,7 +59,7 @@
       </div>
 
       <nav class="site-nav" id="site-nav" data-site-nav aria-label="Primary" inert>
-        <div class="site-nav__inner">
+        <div class="site-nav__inner" data-lenis-prevent>
           <ul class="site-nav__list">${navLinks(currentPage)}</ul>
           <div class="site-nav__actions">${actions()}</div>
         </div>

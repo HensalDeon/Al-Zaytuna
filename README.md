@@ -96,6 +96,22 @@ Page stylesheets shared by a pair of pages: `campus.css` (Madrassah + Souq) and
 | Field | `.az-field` › `.az-field__input`; form `data-az-form` + `[data-form-status]` | Underlined inputs, client validation |
 | Media | `.az-media` (+ `--overlay`, `style="--az-ratio: 16/9"`) | Cover-fit image box |
 
+### Smooth scrolling (Lenis)
+- [Lenis](https://lenis.dev) 1.3.26 is loaded from jsDelivr on every page (SRI-pinned): `lenis.css`
+  before the site's stylesheets, `lenis.min.js` deferred before `main.js`.
+- `initSmoothScroll()` in `main.js` starts it with `{ autoRaf: true }` and exposes `window.lenis`.
+  It is skipped entirely under `prefers-reduced-motion: reduce` or if the CDN fails, so the site
+  falls back to native scrolling.
+- `anchors` stays off: skip links and `#` links jump straight to their target, offset by
+  `scroll-padding-top` (`--az-header-h`) for the fixed header.
+- Nested scrollers: the mobile menu panel carries `data-lenis-prevent`; every
+  `[data-az-slider-track]` gets `data-lenis-prevent-horizontal` at init, so a sideways swipe
+  scrolls the carousel while a vertical one scrolls the page.
+- Lenis is stopped while the mobile menu locks the page, and while a Bootstrap modal or offcanvas
+  is open (Bootstrap's own scroll lock does not stop it).
+- Script-driven page scrolls go through `window.lenis.scrollTo(el)` with `scrollIntoView` as the
+  fallback. Scroll listeners need no changes — Lenis keeps `window.scrollY` up to date.
+
 ### Motion (see `animations.css`)
 - `data-reveal="up|down|left|right|fade|zoom|mask|mask-left"` — animate in when scrolled into view.
 - `data-reveal-delay="150"` — per-element delay (ms). `data-reveal-stagger="120"` on a parent staggers its
@@ -123,4 +139,5 @@ Page stylesheets shared by a pair of pages: `campus.css` (Madrassah + Souq) and
 
 ## Browser support
 Evergreen browsers (Chrome, Edge, Firefox, Safari 16+). Uses CSS `clamp()`, `aspect-ratio`,
-`:has`-free selectors, `inert`, custom elements and IntersectionObserver.
+`:has`-free selectors, `inert`, custom elements and IntersectionObserver. Smooth scrolling comes
+from Lenis and degrades to native scrolling.
