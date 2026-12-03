@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Page: Home (index.html)
+   Sections: hero · vision · mosque · madrassah · souq · experience ·
+             library · news
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Vision
+   -------------------------------------------------------------------------- */
+.home-vision {
+  position: relative;
+  background-color: var(--az-white);
+}
+
+.home-vision__content {
+  padding: var(--az-section-y) var(--az-gutter) 3.125rem;
+}
+
+.home-vision__title {
+  margin-block: 1.5rem 2rem;
+  text-wrap: wrap;
+  font-size: clamp(3rem, 2.742rem + 1.048vw, 4rem);   /* 48 → 64 */
+}
+
+.home-vision__media {
+  position: relative;
+}
+
+.home-vision__image {
+  aspect-ratio: 393 / 452;
+}
+
+.home-vision__image img {
+  object-position: 0 0;
+}
+
+.home-vision__pattern {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .home-vision {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 66.875%;
+    align-items: center;
+    min-height: min(56.25vw, 1080px);
+    padding-block: clamp(3rem, 7.8vw, 9.375rem);
+  }
+
+  .home-vision__content {
+    max-width: calc(436px + var(--az-gutter) + 3rem);
+    padding: 0 3rem 0 var(--az-gutter);
+  }
+
+  .home-vision__title {
+    margin-block: 1.875rem 3.75rem;
+  }
+
+  .home-vision__image {
+    aspect-ratio: 1284 / 780;
+  }
+
+  .home-vision__pattern {
+    position: absolute;
+    top: 12.82%;
+    left: -8.88%;
+    z-index: 1;
+    display: block;
+    width: 17.68%;
+    height: auto;
+    pointer-events: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mosque
+   -------------------------------------------------------------------------- */
+.home-mosque {
+  padding-top: clamp(6.25rem, 5.6rem + 2.62vw, 9.375rem);
+  text-align: center;
+  background-color: var(--az-sand);
+}
+
+.home-mosque__icon {
+  width: 76px;
+  height: auto;
+  margin: 0 auto var(--az-icon-gap);
+}
+
+.home-mosque__eyebrow,
+.home-mosque__title {
+  margin-bottom: 1.5rem;
+}
+
+.home-mosque__text {
+  max-width: 715px;
+  margin-inline: auto;
+}
+
+.home-mosque__gallery {
+  position: relative;
+  margin: 2.5rem calc(-1 * var(--az-gutter)) 0;
+}
+
+.home-mosque__slide {
+  aspect-ratio: 393 / 527;
+}
+
+.home-mosque__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 45%);
+  pointer-events: none;
+}
+
+.home-mosque__caption {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2.25rem, 1.2rem + 4.2vw, 5.9rem);
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 5rem);
+  color: var(--az-sand);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.home-mosque__control {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+}
+
+.home-mosque__control[data-direction="prev"] {
+  left: 2px;
+}
+
+.home-mosque__control[data-direction="next"] {
+  right: 2px;
+}
+
+.home-mosque__progress {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .home-mosque {
+    padding-bottom: 9.375rem;
+  }
+
+  .home-mosque__icon {
+    width: 121px;
+  }
+
+  .home-mosque__gallery {
+    width: 67.45%;
+    margin: 3rem auto 0;
+  }
+
+  .home-mosque__slide {
+    aspect-ratio: 1160 / 780;
+  }
+
+  .home-mosque__slide::after {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 40%);
+  }
+
+  .home-mosque__control[data-direction="prev"] {
+    left: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .home-mosque__control[data-direction="next"] {
+    right: 0;
+    transform: translate(50%, -50%);
+  }
+
+  .home-mosque__progress {
+    display: block;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Madrassah & Souq (built on .az-split)
+   -------------------------------------------------------------------------- */
+.home-madrassah {
+  color: var(--az-navy);
+  background-color: var(--az-mist);
+}
+
+.home-madrassah .az-split__icon {
+  width: 58px;
+  height: auto;
+}
+
+.home-madrassah .az-split__media img {
+  object-position: 9% 50%;
+}
+
+.home-souq {
+  color: var(--az-sand);
+  background-color: var(--az-green);
+}
+
+.home-souq .az-split__icon {
+  width: 49px;
+  height: auto;
+}
+
+.home-souq .az-split__media img {
+  object-position: 50% 0;
+}
+
+@media (min-width: 992px) {
+  .home-madrassah .az-split__icon {
+    width: 100px;
+  }
+
+  .home-madrassah .az-split__media img {
+    object-position: 15% 50%;
+  }
+
+  .home-souq .az-split__icon {
+    width: 79px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Experience
+   -------------------------------------------------------------------------- */
+.home-experience {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--az-sand);
+  text-align: center;
+}
+
+.home-experience__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.home-experience__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 50%;
+}
+
+.home-experience::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+.home-experience__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(100svh, 852px);
+  padding-block: 6rem;
+}
+
+.home-experience__title {
+  margin-bottom: clamp(2.4rem, 1.9rem + 2.1vw, 4.7rem);
+}
+
+.home-experience__image {
+  width: clamp(313px, 29.17vw, 560px);
+  aspect-ratio: 1;
+}
+
+.home-experience__cta {
+  margin-top: 3.125rem;
+}
+
+@media (min-width: 992px) {
+  .home-experience__bg img {
+    object-position: 50% 50%;
+  }
+
+  .home-experience__inner {
+    min-height: min(56.25vw, 1080px);
+    padding-block: clamp(5rem, 6.3vw, 7.5rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Digital Library
+   -------------------------------------------------------------------------- */
+.home-library {
+  background-color: var(--az-sand);
+}
+
+.home-library__head {
+  margin-bottom: 3.125rem;
+  text-align: center;
+}
+
+.home-library__eyebrow {
+  margin-bottom: 1.5rem;
+}
+
+.home-library__intro {
+  margin-top: 1.75rem;
+}
+
+.home-library__more {
+  display: none !important;
+}
+
+.home-library__grid {
+  display: grid;
+  gap: 3.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-card {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.library-card__media {
+  display: block;
+  aspect-ratio: 353 / 200;
+}
+
+.library-card__cta {
+  order: 2;
+  margin-top: 1.25rem;
+}
+
+.library-card__text {
+  order: 3;
+  max-width: 287px;
+  margin: 1.875rem auto 0;
+  font-size: 0.875rem;
+}
+
+.library-card::after {
+  content: "";
+  order: 4;
+  height: 1px;
+  margin-top: 1.5rem;
+  background-color: var(--az-taupe);
+}
+
+@media (min-width: 992px) {
+  .home-library__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 715px);
+    column-gap: 3rem;
+    text-align: start;
+  }
+
+  .home-library__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .home-library__intro > p {
+    align-self: stretch;
+  }
+
+  .home-library__more {
+    display: inline-flex !important;
+  }
+
+  .home-library__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .library-card__media {
+    aspect-ratio: 560 / 400;
+  }
+
+  .library-card__text {
+    order: 2;
+    max-width: none;
+    margin-top: 1.875rem;
+  }
+
+  .library-card__cta {
+    order: 3;
+    align-self: center;
+    margin-top: 1rem;
+  }
+
+  .library-card::after {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   News & Events
+   Mobile: one-up scroll-snap slider with diamond arrows.
+   ≥992px: featured story + two compact stories.
+   -------------------------------------------------------------------------- */
+.home-news {
+  padding-block: 7.8125rem 8.25rem;   /* Figma mobile: 125 above the title, 132 below the card */
+  background-color: var(--az-white);
+}
+
+.home-news__title {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.home-news__grid {
+  --az-slider-gap: 2rem;
+}
+
+.home-news__list {
+  display: contents;
+}
+
+.home-news__list > .news-card {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.home-news__controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.home-news__controls .az-diamond-btn {
+  margin-inline: -15px;
+  pointer-events: auto;
+}
+
+@media (min-width: 992px) {
+  .home-news__title {
+    text-align: start;
+  }
+
+  .home-news__grid {
+    display: grid;
+    grid-template-columns: 860fr 760fr;
+    column-gap: clamp(3rem, 5.2vw, 6.25rem);
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  /* DOM order is mobile-first (compact stories lead, as in the Figma mobile
+     frame); desktop places the featured story back in the left column. */
+  .home-news__grid > .news-card--featured {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  .home-news__list {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-news__grid > .news-card--featured .news-card__media {
+    height: 100%;
+  }
+
+  .home-news__list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 50px;
+  }
+
+  .home-news__list > .news-card {
+    flex: 0 0 auto;
+  }
+
+  .home-news__controls {
+    display: none;
+  }
+}

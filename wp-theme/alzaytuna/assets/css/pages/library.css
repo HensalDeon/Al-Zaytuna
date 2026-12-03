@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Page: Library (library.html)
+   Sections: hero · browse · pdf downloads · audio lectures
+   ========================================================================== */
+
+[data-page="library"] {
+  --library-fs-card: clamp(1.75rem, 1.35rem + 1.65vw, 3rem); /* 28 → 48 */
+  --library-glass: rgba(255, 255, 255, 0.34);
+}
+
+/* --------------------------------------------------------------------------
+   Section scaffolding — title, copy, optional CTA
+   -------------------------------------------------------------------------- */
+.library-section {
+  position: relative;
+  padding-block: var(--az-section-y-sm);
+}
+
+.library-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 688px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.library-head--wide {
+  max-width: 906px;
+}
+
+/* Trim the display face's internal leading so the cap line sits on the padding edge */
+.library-head__title {
+  margin-top: calc(var(--az-fs-display) * -0.19);
+}
+
+.library-head__text {
+  margin-top: 1.25rem;
+}
+
+.library-head__cta {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 2rem;
+}
+
+@media (min-width: 992px) {
+  .library-head {
+    align-items: flex-start;
+    margin: 0 0 4.375rem;
+    text-align: start;
+  }
+
+  .library-head--wide {
+    margin-bottom: 4.6875rem;
+  }
+
+  .library-head__cta {
+    width: auto;
+  }
+}
+
+/* Slider tracks bleed to the screen edge on mobile */
+.library-track {
+  margin: 0 calc(-1 * var(--az-gutter));
+  padding: 0 var(--az-gutter);
+  scroll-padding-inline: var(--az-gutter);
+  list-style: none;
+}
+
+@media (min-width: 992px) {
+  .library-track {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+/* Frosted round buttons on light sections */
+.library-nav .az-round-btn {
+  background-color: var(--library-glass);
+  -webkit-backdrop-filter: blur(3.1px);
+  backdrop-filter: blur(3.1px);
+  box-shadow: 0 4px 8.9px rgba(0, 0, 0, 0.06);
+}
+
+.library-nav .az-round-btn:hover:not(:disabled) {
+  background-color: var(--az-white);
+}
+
+@media (min-width: 992px) {
+  .library-nav .az-slider-nav__buttons {
+    gap: 43px;
+    margin-left: 13px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shared overlay card (browse tiles, PDF cards)
+   -------------------------------------------------------------------------- */
+.library-tile__link,
+.library-pdf {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  color: var(--az-white);
+  background-color: var(--az-green);
+}
+
+.library-tile__img,
+.library-pdf__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--az-ease);
+}
+
+.library-tile__link::after,
+.library-pdf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.library-tile__title,
+.library-pdf__title {
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: var(--library-fs-card);
+  line-height: 1.05;
+}
+
+/* --------------------------------------------------------------------------
+   Browse Library
+   -------------------------------------------------------------------------- */
+.library-browse {
+  color: var(--az-white);
+  background-color: var(--az-green);
+}
+
+.library-browse .btn-az--light {
+  --az-btn-bg: var(--az-white);
+  --az-btn-fill: var(--az-sand);
+}
+
+.library-browse__slider {
+  --az-slides: 1.15;
+  --az-slider-gap: 16px;
+}
+
+.library-tile {
+  display: flex;
+}
+
+.library-tile__link {
+  width: 100%;
+  min-height: 260px;
+  padding: 1.5rem;
+}
+
+.library-tile__link:hover,
+.library-tile__link:focus-visible {
+  color: var(--az-white);
+}
+
+.library-tile__link::after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.library-tile__text {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 992px) {
+  .library-browse__slider {
+    --az-slides: 4;
+    --az-slider-gap: 32px;
+  }
+
+  .library-browse__nav {
+    display: none;
+  }
+
+  .library-tile__link {
+    min-height: 315px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PDF Downloads
+   -------------------------------------------------------------------------- */
+.library-pdfs {
+  background-color: var(--az-sand);
+}
+
+.library-pdfs__slider {
+  --az-slides: 1.15;
+  --az-slider-gap: 16px;
+}
+
+.library-pdf {
+  aspect-ratio: 527 / 665;
+  padding: 1.5rem;
+}
+
+/* Copy covers more of the card on mobile, so the scrim starts higher and runs darker */
+.library-pdf::after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 15%, rgba(0, 0, 0, 0.72) 80%);
+}
+
+.library-pdf:hover .library-pdf__img {
+  transform: scale(1.05);
+}
+
+.library-pdf__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.library-pdf__text {
+  margin-top: 0.625rem;
+}
+
+.library-pdf__btn {
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 1.25rem;
+}
+
+.library-pdf__btn img {
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 992px) {
+  .library-pdfs__slider {
+    --az-slides: 3;
+    --az-slider-gap: clamp(2rem, 3.65vw, 4.375rem);
+  }
+
+  .library-pdf {
+    padding: 46px 50px;
+  }
+
+  .library-pdf::after {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 39.27%, rgba(0, 0, 0, 0.5) 95.28%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Audio Lectures
+   -------------------------------------------------------------------------- */
+.library-lectures {
+  background-color: var(--az-white);
+}
+
+.library-lectures .library-head {
+  margin-bottom: 2.5rem;
+}
+
+.library-lectures__slider {
+  --az-slider-gap: 16px;
+}
+
+.library-lectures__track > * {
+  flex-basis: min(280px, 80%);
+}
+
+.library-audio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--az-sand);
+  background-color: var(--az-green);
+}
+
+.library-audio__cover {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 1.75rem;
+  transition: transform 0.9s var(--az-ease);
+}
+
+.library-audio:hover .library-audio__cover {
+  transform: rotate(-20deg) scale(1.04);
+}
+
+.library-audio__title {
+  font-size: var(--az-fs-body);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.library-audio__text {
+  margin-top: 0.75rem;
+  line-height: 1.3;
+  color: rgba(var(--az-sand-rgb), 0.5);
+}
+
+.library-audio__btn {
+  min-height: 44px;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 992px) {
+  .library-lectures .library-head {
+    margin-bottom: 4.25rem;
+  }
+
+  .library-lectures__slider {
+    --az-slider-gap: 24px;
+  }
+
+  .library-lectures__track > * {
+    flex-basis: 361px;
+  }
+
+  .library-audio {
+    min-height: 409px;
+    padding: 24px 32px;
+  }
+
+  .library-audio__cover {
+    width: 113.5px;
+    height: 113.5px;
+  }
+}

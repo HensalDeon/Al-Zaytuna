@@ -1,0 +1,272 @@
+/* ==========================================================================
+   WordPress integration
+   Rules that only exist because the static design now runs inside WordPress:
+   admin bar offsets, Contact Form 7 states, inline SVG icons, editor
+   (block) content, and listing/empty states that have no Figma frame.
+   Loaded after animations.css and before the page stylesheet.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Admin bar — keep the fixed header and menu panel below it
+   -------------------------------------------------------------------------- */
+.admin-bar {
+  --alz-admin-bar: 32px;
+}
+
+@media (max-width: 782px) {
+  .admin-bar {
+    --alz-admin-bar: 46px;
+  }
+}
+
+.admin-bar .site-header {
+  top: var(--alz-admin-bar);
+}
+
+.admin-bar .site-nav {
+  top: calc(var(--az-header-h) + var(--alz-admin-bar));
+  height: calc(100dvh - var(--az-header-h) - var(--alz-admin-bar));
+}
+
+html:has(body.admin-bar) {
+  scroll-padding-top: calc(var(--az-header-h) + 32px);
+}
+
+/* --------------------------------------------------------------------------
+   2. Inline SVG icons (social links render with currentColor)
+   -------------------------------------------------------------------------- */
+.site-footer__social a {
+  color: var(--az-sand);
+}
+
+.site-footer__social svg {
+  display: block;
+}
+
+.contact-social__link svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.4s var(--az-ease);
+}
+
+.contact-social__link:hover svg {
+  transform: translateY(-2px);
+}
+
+.az-chat svg {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   3. Contact Form 7
+   The form templates reuse the design's field classes; these rules map
+   CF7's wrappers and validation states onto the design.
+   -------------------------------------------------------------------------- */
+.wpcf7-form-control-wrap {
+  display: block;
+}
+
+.wpcf7 form .wpcf7-response-output {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.wpcf7 form.invalid .wpcf7-response-output,
+.wpcf7 form.unaccepted .wpcf7-response-output,
+.wpcf7 form.failed .wpcf7-response-output,
+.wpcf7 form.aborted .wpcf7-response-output,
+.wpcf7 form.spam .wpcf7-response-output {
+  color: #e3867a;
+}
+
+.wpcf7-not-valid-tip {
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: #e3867a;
+}
+
+.az-field__input.wpcf7-not-valid {
+  border-color: #e3867a;
+}
+
+.campus-input.wpcf7-not-valid {
+  border-color: var(--campus-error, #e3867a);
+}
+
+.contact-form__input.wpcf7-not-valid {
+  border-color: var(--contact-invalid, #e3867a);
+  box-shadow: inset 0 -2px 0 var(--contact-invalid, #e3867a);
+}
+
+.wpcf7 form.submitting .wpcf7-submit {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.wpcf7-spinner {
+  display: none;
+}
+
+/* Response message placement per form */
+.site-footer__form .wpcf7-response-output {
+  margin-top: -1rem;
+}
+
+.campus-form .wpcf7-response-output {
+  margin-top: -0.5rem;
+}
+
+.contact-form .wpcf7-response-output {
+  color: var(--az-sand);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   4. Editor content in the article layout (news, events, plain pages)
+   -------------------------------------------------------------------------- */
+.news-details-article__meta {
+  font-weight: 600;
+  color: var(--az-olive);
+}
+
+.az-prose > * {
+  margin: 0;
+}
+
+.az-prose h2,
+.az-prose h3,
+.az-prose h4 {
+  font-family: var(--az-font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--az-green);
+}
+
+.az-prose h2 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem); }
+.az-prose h3 { font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem); }
+.az-prose h4 { font-size: 1.25rem; }
+
+.az-prose ul,
+.az-prose ol {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25em;
+}
+
+.az-prose a:not(.btn-az) {
+  color: var(--az-olive);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.az-prose a:not(.btn-az):hover {
+  color: var(--az-green);
+}
+
+.az-prose blockquote {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--az-olive);
+  font-style: italic;
+}
+
+.az-prose img,
+.az-prose video,
+.az-prose iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+.az-prose figure figcaption,
+.az-prose .wp-element-caption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--az-taupe);
+}
+
+.az-prose .alignwide,
+.az-prose .alignfull {
+  width: 100%;
+}
+
+.az-prose .aligncenter {
+  margin-inline: auto;
+}
+
+.az-prose__pages {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. States without a Figma frame
+   -------------------------------------------------------------------------- */
+
+/* Live calendar: month without events */
+.news-events-day--empty .news-events-day__link,
+.news-events-day--empty .news-events-day__link:hover {
+  justify-content: center;
+  min-height: 8rem;
+  margin: 0;
+  background-color: var(--az-green);
+  transform: none;
+}
+
+/* Image cards with the title over the photo: the design was drawn with
+   two-word titles; real headlines are clamped so they never spill past
+   the top of a fixed-ratio card. */
+.news-details-story__title,
+.news-events-story__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  padding-bottom: 0.05em; /* keep descenders inside the clamp box */
+}
+
+/* Fallback listing (archives, search) */
+.az-listing {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .az-listing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .az-listing {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.az-listing .news-details-story {
+  position: relative;
+  height: 100%;
+}
+
+.az-pagination .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.az-pagination .page-numbers {
+  padding: 0.25rem 0.5rem;
+}
+
+.az-pagination .page-numbers.current {
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
+}

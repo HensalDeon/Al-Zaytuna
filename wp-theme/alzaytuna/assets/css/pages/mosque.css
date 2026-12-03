@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Page: The Mosque (mosque.html)
+   Sections: hero · history · origin stories · prayer times · visitor
+             etiquette · gallery · events
+   ========================================================================== */
+
+:root {
+  --mosque-fs-story: clamp(1.75rem, 1.428rem + 1.31vw, 3rem); /* 28 → 48 */
+  --mosque-sand-muted: rgba(var(--az-sand-rgb), 0.6);
+  --mosque-green-muted: rgba(var(--az-green-rgb), 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   Shared page helpers — section head + slider nav tweaks
+   -------------------------------------------------------------------------- */
+.mosque-head {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.mosque-head__title {
+  margin-bottom: 0.75rem;
+}
+
+.mosque-head__text {
+  max-width: 906px;
+  margin-inline: auto;
+}
+
+.mosque-head--narrow .mosque-head__text {
+  max-width: 688px;
+}
+
+.mosque-nav .az-slider-nav__track::before {
+  opacity: 0.5;
+}
+
+/* Translucent round buttons used on white sections */
+.mosque-nav--ghost .az-round-btn {
+  background-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 4px 8.9px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(3.1px);
+  backdrop-filter: blur(3.1px);
+}
+
+.mosque-nav--ghost .az-round-btn:hover:not(:disabled) {
+  background-color: var(--az-white);
+}
+
+/* Lists used as slider tracks */
+.mosque-prayer__list,
+.mosque-etiquette__list,
+.mosque-events__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 992px) {
+  .mosque-head {
+    margin-bottom: 3.3125rem;
+    text-align: start;
+  }
+
+  .mosque-head__title {
+    margin-bottom: 0.5rem;
+  }
+
+  .mosque-head__text {
+    margin-inline: 0;
+  }
+
+  .mosque-nav .az-slider-nav__buttons {
+    gap: 43px;
+    margin-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Origin stories — start-aligned slider, inactive slides dimmed
+   -------------------------------------------------------------------------- */
+.mosque-origin {
+  padding-block: var(--az-section-y-sm) calc(var(--az-section-y-sm) - 24px);
+  background-color: var(--az-white);
+}
+
+.mosque-origin__slider {
+  container-type: inline-size;
+  --mosque-story-w: 85cqw;
+}
+
+.mosque-origin__track {
+  --az-slider-gap: 16px;
+  /* Trailing room so the last story can reach the leading edge */
+  padding-inline-end: calc(100cqw - var(--mosque-story-w));
+}
+
+.mosque-origin__track > .mosque-story {
+  flex: 0 0 var(--mosque-story-w);
+}
+
+.mosque-story {
+  position: relative;
+  color: var(--az-white);
+  transition: opacity 0.6s var(--az-ease);
+}
+
+.js .mosque-story:not(.is-active) {
+  opacity: 0.5;
+}
+
+.mosque-story__media {
+  aspect-ratio: 353 / 460;
+}
+
+.mosque-story__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 46.8%, rgba(0, 0, 0, 0.5) 95.3%);
+  pointer-events: none;
+}
+
+.mosque-story__body {
+  position: absolute;
+  inset: auto 1.25rem 1.5rem;
+}
+
+.mosque-story__title {
+  margin-bottom: 0.75rem;
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: var(--mosque-fs-story);
+  line-height: 1;
+}
+
+.mosque-origin__nav {
+  margin-top: 1.75rem;
+  color: var(--az-green);
+}
+
+.mosque-origin__nav .az-slider-nav__track::before {
+  opacity: 0.25;
+}
+
+.mosque-origin__nav .az-slider-nav__thumb {
+  top: 0;
+  height: 1px;
+}
+
+/* Small node marking the end of the progress line */
+.mosque-origin__nav .az-slider-nav__thumb::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -2.67px;
+  width: 5.33px;
+  height: 5.33px;
+  border-radius: 50%;
+  background-color: rgba(var(--az-green-rgb), 0.25);
+  transform: translateY(-50%);
+}
+
+@media (min-width: 992px) {
+  .mosque-origin {
+    padding-block: 105px 81px;
+  }
+
+  .mosque-origin__slider {
+    --mosque-story-w: 55cqw;
+  }
+
+  .mosque-origin__track {
+    --az-slider-gap: 99px;
+  }
+
+  .mosque-story__media {
+    aspect-ratio: 708 / 665;
+  }
+
+  .mosque-story__body {
+    inset: auto 50px 50px;
+    max-width: 548px;
+  }
+
+  .mosque-story__title {
+    margin-bottom: 1rem;
+  }
+
+  .mosque-origin__nav {
+    margin-top: 56px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .mosque-origin__slider {
+    --mosque-story-w: 41.16cqw; /* 708 / 1720 */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Prayer Times
+   Mobile/tablet: slider. ≥1400px: five columns split by dotted rules.
+   -------------------------------------------------------------------------- */
+.mosque-prayer {
+  padding-block: var(--az-section-y-sm);
+  color: var(--az-sand);
+  background-color: var(--az-green);
+}
+
+.mosque-prayer__list {
+  --az-slides: 1.3;
+  --az-slider-gap: 24px;
+}
+
+/* The divider lives on the <li>; the reveal (which clips to its box) on the card */
+.mosque-prayer__item {
+  position: relative;
+}
+
+.mosque-prayer__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mosque-prayer__name {
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  font-size: var(--az-fs-title);
+  line-height: 1.2;
+}
+
+.mosque-prayer__text {
+  margin-bottom: 0.25rem;
+  color: var(--mosque-sand-muted);
+}
+
+.mosque-prayer__time {
+  margin-bottom: 0.625rem;
+}
+
+.mosque-prayer__time strong {
+  margin-right: 0.25rem;
+  font-weight: 500;
+}
+
+.mosque-prayer__media {
+  aspect-ratio: 267 / 302;
+  margin-top: auto;
+}
+
+.mosque-prayer__nav .az-slider-nav__track {
+  color: var(--az-sand);
+}
+
+@media (min-width: 992px) {
+  .mosque-prayer {
+    padding-block: 100px;
+  }
+
+  .mosque-prayer__list {
+    --az-slides: 3;
+    --az-slider-gap: 96px;
+  }
+
+  .mosque-prayer__item + .mosque-prayer__item::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -50.67px;
+    width: 5.33px;
+    height: 191.33px;
+    background:
+      radial-gradient(circle, rgba(var(--az-sand-rgb), 0.5) 2.6px, transparent 2.8px) top center / 5.33px 5.33px no-repeat,
+      radial-gradient(circle, rgba(var(--az-sand-rgb), 0.5) 2.6px, transparent 2.8px) bottom center / 5.33px 5.33px no-repeat,
+      linear-gradient(rgba(var(--az-sand-rgb), 0.5), rgba(var(--az-sand-rgb), 0.5)) center / 1px calc(100% - 5.33px) no-repeat;
+    transform: translateY(-50%);
+  }
+}
+
+@media (min-width: 1400px) {
+  .mosque-prayer__list {
+    --az-slides: 5;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Visitor Etiquette
+   -------------------------------------------------------------------------- */
+.mosque-etiquette {
+  padding-block: var(--az-section-y-sm);
+  color: var(--az-navy);
+  background-color: var(--az-mist);
+}
+
+.mosque-etiquette__list {
+  --az-slides: 1.15;
+  --az-slider-gap: 16px;
+  margin-block: -8px -24px;
+}
+
+/* Headroom inside each (revealed, clip-path'd) item so the card hover lift
+   and shadow are not clipped */
+.mosque-etiquette__list > li {
+  padding-block: 8px 24px;
+}
+
+.mosque-etiquette__card {
+  gap: 1.25rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+  color: var(--az-navy);
+}
+
+.mosque-etiquette__card .az-feature-card__icon {
+  width: 56px;
+  height: 56px;
+}
+
+.mosque-etiquette__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mosque-etiquette__title {
+  font-weight: 400;
+  font-size: var(--az-fs-body);
+  line-height: 1.45;
+}
+
+.mosque-etiquette__nav {
+  margin-top: 1.5rem;
+  color: var(--az-navy);
+}
+
+@media (min-width: 992px) {
+  .mosque-etiquette {
+    padding-block: 100px;
+  }
+
+  .mosque-etiquette .mosque-head {
+    margin-bottom: 4.25rem;
+  }
+
+  .mosque-etiquette__list {
+    --az-slides: 2;
+    --az-slider-gap: 24px;
+  }
+
+  .mosque-etiquette__card {
+    gap: 1rem;
+    padding: 1rem 2rem;
+  }
+
+  .mosque-etiquette__card .az-feature-card__icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .mosque-etiquette__nav {
+    margin-top: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .mosque-etiquette__list {
+    --az-slides: 3;
+  }
+}
+
+@media (min-width: 1400px) {
+  .mosque-etiquette__list {
+    --az-slides: 4;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Gallery — full-bleed, centred slider
+   -------------------------------------------------------------------------- */
+.mosque-gallery {
+  padding-block: var(--az-section-y-sm);
+  background-color: var(--az-white);
+}
+
+.mosque-gallery .mosque-head {
+  margin-bottom: 2.5rem;
+}
+
+.mosque-gallery__slider {
+  container-type: inline-size;
+  --mosque-gallery-w: 78cqw;
+}
+
+.mosque-gallery__track {
+  --az-slider-gap: 16px;
+  position: relative;
+  padding-inline: calc((100cqw - var(--mosque-gallery-w)) / 2);
+  scroll-padding-inline: calc((100cqw - var(--mosque-gallery-w)) / 2);
+}
+
+.mosque-gallery__track > .mosque-gallery__slide {
+  flex: 0 0 var(--mosque-gallery-w);
+  margin: 0;
+  aspect-ratio: 708 / 665;
+  scroll-snap-align: center;
+  transition: opacity 0.6s var(--az-ease);
+}
+
+.mosque-gallery__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 46.8%, rgba(0, 0, 0, 0.5) 95.3%);
+  pointer-events: none;
+}
+
+.js .mosque-gallery__slide:not(.is-active) {
+  opacity: 0.5;
+}
+
+.mosque-gallery__nav {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 992px) {
+  .mosque-gallery {
+    padding-block: 100px;
+  }
+
+  .mosque-gallery .mosque-head {
+    margin-bottom: 2.5rem;
+  }
+
+  .mosque-gallery__slider {
+    --mosque-gallery-w: min(36.875cqw, 708px); /* 708 / 1920 */
+  }
+
+  .mosque-gallery__track {
+    --az-slider-gap: 50px;
+  }
+
+  .mosque-gallery__nav {
+    margin-top: 3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Our Events
+   -------------------------------------------------------------------------- */
+.mosque-events {
+  padding-block: var(--az-section-y-sm);
+  background-color: var(--az-white);
+}
+
+.mosque-events__list {
+  --az-slides: 1.3;
+  --az-slider-gap: 24px;
+}
+
+.mosque-event {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.mosque-event__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 298 / 302;
+  margin-bottom: 1rem;
+}
+
+.mosque-event__title {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  font-size: var(--az-fs-title);
+  line-height: 1.2;
+}
+
+.mosque-event__text {
+  margin-bottom: 0.625rem;
+  color: var(--mosque-green-muted);
+}
+
+.mosque-event__link {
+  margin-top: auto;
+  font-weight: 500;
+}
+
+.mosque-events__nav {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 992px) {
+  .mosque-events {
+    padding-block: 100px;
+  }
+
+  .mosque-events .mosque-head {
+    margin-bottom: 4.5625rem;
+  }
+
+  .mosque-events__list {
+    --az-slides: 3;
+    --az-slider-gap: 52px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .mosque-events__list {
+    --az-slides: 4;
+  }
+}
+
+@media (min-width: 1400px) {
+  .mosque-events__list {
+    --az-slides: 5;
+  }
+}

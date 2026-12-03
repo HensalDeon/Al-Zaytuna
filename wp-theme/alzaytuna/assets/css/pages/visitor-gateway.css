@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Page: Visitor Gateway (visitor-gateway.html)
+   Sections: hero · plan · map (pages/visit-contact.css) · etiquette ·
+             groups · faq
+   ========================================================================== */
+
+.visitor-hero .az-hero__media img {
+  object-position: 30% 50%;
+}
+
+@media (min-width: 992px) {
+  .visitor-hero .az-hero__media img {
+    object-position: 50% 50%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shared section parts
+   -------------------------------------------------------------------------- */
+.visitor-plan,
+.visitor-etiquette,
+.visitor-groups,
+.visitor-faq {
+  padding-block: var(--az-section-y-sm);
+}
+
+/* Title · copy · button — centred on mobile, left-aligned ≥992px */
+.visitor-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 1.275rem + 0.917vw, 2.375rem);
+  margin-bottom: clamp(2.5rem, 1.937rem + 2.292vw, 4.6875rem);
+  text-align: center;
+}
+
+.visitor-head__cta {
+  width: 100%;
+  min-height: 44px;
+}
+
+.visitor-track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 992px) {
+  /* Figma trims text boxes to cap height; tighten gaps so rhythm matches */
+  .visitor-head {
+    align-items: flex-start;
+    gap: 1.75rem;
+    max-width: 906px;
+    margin-bottom: 4rem;
+    text-align: start;
+  }
+
+  .visitor-head__cta {
+    width: auto;
+  }
+
+  .visitor-plan .visitor-head {
+    max-width: 688px;
+    margin-bottom: 3.625rem;
+  }
+
+  .visitor-plan .az-slider-nav__buttons,
+  .visitor-etiquette .az-slider-nav__buttons {
+    gap: 43px;
+    margin-left: 0;
+  }
+}
+
+/* Image card with copy over a bottom gradient (plan + groups) */
+.visitor-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  color: var(--az-white);
+  background-color: var(--az-green);
+}
+
+.visitor-card__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visitor-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 39.27%, rgba(0, 0, 0, 0.5) 95.28%);
+  pointer-events: none;
+}
+
+.visitor-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.visitor-card__title {
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 1.742rem + 1.048vw, 3rem); /* 32 → 48 */
+  line-height: 1;
+}
+
+.visitor-card__link {
+  align-self: flex-start;
+  color: var(--az-white);
+}
+
+.visitor-card__link:hover,
+.visitor-card__link:focus-visible {
+  color: var(--az-white);
+}
+
+/* --------------------------------------------------------------------------
+   Plan your visit (Frame 235)
+   -------------------------------------------------------------------------- */
+.visitor-plan {
+  background-color: var(--az-sand);
+}
+
+.visitor-plan__slider {
+  --az-slides: 1.15;
+  --az-slider-gap: 1rem;
+}
+
+.visitor-card--plan {
+  aspect-ratio: 527 / 665;
+  padding: 1.75rem 1.5rem;
+}
+
+.visitor-plan .az-round-btn {
+  background-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 4px 8.9px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(3.1px);
+  backdrop-filter: blur(3.1px);
+}
+
+.visitor-plan .az-round-btn:hover:not(:disabled) {
+  background-color: var(--az-white);
+}
+
+@media (min-width: 992px) {
+  .visitor-plan__slider {
+    --az-slides: 3;
+    --az-slider-gap: clamp(2rem, 3.65vw, 4.375rem);
+  }
+
+  .visitor-card--plan {
+    padding: 2.875rem 3.125rem;
+  }
+
+  .visitor-card--plan .visitor-card__body {
+    gap: 1.3125rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Visitor etiquette (Frame 263)
+   -------------------------------------------------------------------------- */
+.visitor-etiquette {
+  color: var(--az-navy);
+  background-color: var(--az-mist);
+}
+
+.visitor-etiquette__slider {
+  --az-slides: 1.15;
+  --az-slider-gap: 1rem;
+}
+
+/* Room for the card hover lift inside the scroll container */
+.visitor-etiquette__track {
+  padding-block: 0.75rem;
+  margin-block: -0.75rem;
+}
+
+.visitor-etiquette__card {
+  justify-content: flex-start;
+  gap: 1.5rem;
+  padding: 1rem 2rem 1.5rem;
+  color: var(--az-navy);
+}
+
+.visitor-etiquette__title {
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.visitor-etiquette__card .az-feature-card__text {
+  margin-top: -0.25rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+@media (min-width: 992px) {
+  .visitor-etiquette__slider {
+    --az-slides: 4;
+    --az-slider-gap: 1.5rem;
+  }
+
+  .visitor-etiquette__card {
+    padding-bottom: 1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   For schools & groups (Frame 264)
+   -------------------------------------------------------------------------- */
+.visitor-groups {
+  color: var(--az-white);
+  background-color: var(--az-green);
+}
+
+.visitor-groups__cta {
+  --az-btn-bg: var(--az-white);
+  --az-btn-fill: var(--az-sand);
+}
+
+.visitor-groups__slider {
+  --az-slides: 1.15;
+  --az-slider-gap: 1rem;
+}
+
+.visitor-card--group {
+  gap: 1.5rem;
+  aspect-ratio: 406 / 447;
+  padding: 1.5rem;
+}
+
+.visitor-card--group::after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+@media (min-width: 992px) {
+  .visitor-groups__slider {
+    --az-slides: 4;
+    --az-slider-gap: 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Frequently asked questions (Frame 1171284932) — Bootstrap collapse
+   -------------------------------------------------------------------------- */
+.visitor-faq {
+  background-color: var(--az-white);
+}
+
+.visitor-faq__title {
+  margin-bottom: clamp(2.5rem, 2.176rem + 1.31vw, 3.75rem); /* 40 → 60 (72 minus trimmed line box) */
+  text-align: center;
+}
+
+.visitor-faq__list {
+  color: var(--az-white);
+  background-color: var(--az-green);
+}
+
+.visitor-faq__item {
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.5);
+}
+
+.visitor-faq__heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.visitor-faq__toggle {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem;
+  font-family: var(--az-font-body);
+  font-size: 1rem;
+  line-height: 1.25;
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.3s var(--az-ease);
+}
+
+.visitor-faq__toggle:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.visitor-faq__toggle:focus-visible {
+  outline-color: var(--az-sand);
+  outline-offset: -4px;
+}
+
+.visitor-faq__num {
+  flex: none;
+  min-width: 1.25rem;
+  font-family: var(--az-font-display);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.visitor-faq__question {
+  flex: 1;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.visitor-faq__caret {
+  flex: none;
+  width: 8.82px;
+  height: 5.55px;
+  transition: transform 0.4s var(--az-ease);
+}
+
+.visitor-faq__toggle[aria-expanded="true"] .visitor-faq__caret {
+  transform: rotate(180deg);
+}
+
+.visitor-faq__answer {
+  padding: 0 1.25rem 1.5rem 3.5rem;
+  max-width: 62rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (min-width: 992px) {
+  .visitor-faq__toggle {
+    gap: 2rem;
+    padding: 1.25rem 2rem;
+  }
+
+  .visitor-faq__answer {
+    padding: 0 2rem 1.75rem 5.25rem;
+  }
+}

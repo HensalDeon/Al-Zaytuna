@@ -1,0 +1,473 @@
+/* ==========================================================================
+   Page: About us (about.html)
+   Sections: hero · vision · origin (timeline) · cta
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero (built on .az-hero)
+   -------------------------------------------------------------------------- */
+.about-hero .az-hero__media img {
+  object-position: 50% 62.8%;
+}
+
+/* --------------------------------------------------------------------------
+   Our Vision
+   Mobile: centred intro + swipeable cards. ≥992px: dotted rule + 4 columns,
+   captions alternating above / below the image.
+   -------------------------------------------------------------------------- */
+.about-vision {
+  padding-block: var(--az-section-y-sm);
+  color: var(--az-sand);
+  background-color: var(--az-green);
+}
+
+.about-vision__head {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.about-vision__text {
+  margin-top: 1.5rem;
+}
+
+.about-vision__rule {
+  display: none;
+}
+
+.about-vision__track {
+  --az-slides: 1.2;
+  --az-slider-gap: 20px;
+  margin: 0 calc(-1 * var(--az-gutter));
+  padding: 0 var(--az-gutter);
+  scroll-padding-inline: var(--az-gutter);
+  list-style: none;
+}
+
+.about-vision__item {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.about-vision__media {
+  aspect-ratio: 318 / 302;
+}
+
+.about-vision__nav .az-round-btn img {
+  width: 10px;
+  height: 18px;
+}
+
+@media (min-width: 992px) {
+  .about-vision__head {
+    max-width: 906px;
+    margin-bottom: 3.5rem;
+    text-align: start;
+  }
+
+  .about-vision__text {
+    margin-top: 1.25rem;
+  }
+
+  .about-vision__rule {
+    position: relative;
+    display: block;
+    height: 1px;
+    margin-bottom: 24px;
+    background-color: var(--az-white);
+  }
+
+  .about-vision__rule span {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    background-color: var(--az-white);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .about-vision__rule span:nth-child(1) { left: 0; transform: translate(0, -50%); }
+  .about-vision__rule span:nth-child(2) { left: 35.41%; }
+  .about-vision__rule span:nth-child(3) { left: 64.24%; }
+  .about-vision__rule span:nth-child(4) { left: auto; right: 0; transform: translate(0, -50%); }
+
+  .about-vision__track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    column-gap: clamp(2.5rem, 7.76vw, 9.3125rem);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .about-vision__item:nth-child(even) .about-vision__caption {
+    order: -1;
+  }
+
+  .about-vision__nav {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Origin Story — timeline
+   Mobile: line on the left, year above each image.
+   ≥992px: centre line with a staircase of images and years on the line.
+   The line is drawn per block (head + each step) so it can stop exactly at
+   the second year (progress) and at the last year (track).
+   -------------------------------------------------------------------------- */
+.about-origin {
+  --about-origin-track: rgba(171, 165, 153, 0.35);
+  --about-origin-muted: rgba(var(--az-green-rgb), 0.5);
+  --about-origin-line-x: 6px;
+  position: relative;
+  overflow: hidden;
+  color: var(--az-green);
+  background-color: var(--az-white);
+}
+
+.about-origin__pattern {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: max(0px, calc(var(--az-gutter) - 1.875rem));
+  right: max(0px, calc(var(--az-gutter) - 1.875rem));
+  background: url("../../images/about/origin-pattern.svg") 0 0 / 111.25px 109.545px repeat;
+  pointer-events: none;
+}
+
+.about-origin__inner {
+  position: relative;
+  padding-block: var(--az-section-y-sm);
+}
+
+.about-origin__head {
+  margin-bottom: 3.125rem;
+  text-align: center;
+}
+
+.about-origin__text {
+  margin-top: 1.5rem;
+}
+
+.about-origin__timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-origin__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0 0 3rem 2.25rem;
+}
+
+.about-origin__step:last-child {
+  padding-bottom: 0;
+}
+
+/* Track (grey) and progress (green) segments */
+.about-origin__step::before,
+.about-origin__step::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--about-origin-line-x);
+  z-index: 1;
+  width: 2px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.about-origin__step::before {
+  top: 16px;
+  background-color: var(--about-origin-track);
+}
+
+.about-origin__step:first-child::after {
+  top: 16px;
+  background-color: var(--az-green);
+}
+
+/* Progress ends on the second year with a dot */
+.about-origin__step:nth-child(2)::after {
+  bottom: auto;
+  width: 11px;
+  height: 22px;
+  background:
+    radial-gradient(circle 5.5px at 50% calc(100% - 5.5px), var(--az-green) 96%, transparent 100%),
+    linear-gradient(var(--az-green), var(--az-green)) 50% 0 / 2px calc(100% - 5px) no-repeat;
+}
+
+.about-origin__step:last-child::before {
+  bottom: auto;
+  height: 0;
+}
+
+.about-origin__year {
+  position: relative;
+  order: -1;
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: var(--az-fs-display);
+  line-height: 1;
+}
+
+/* Marker on the line (mobile) */
+.about-origin__year::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--about-origin-line-x) - 2.25rem);
+  width: 11px;
+  height: 11px;
+  background-color: var(--az-white);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.about-origin__step:nth-child(n + 3) .about-origin__year {
+  color: var(--about-origin-muted);
+}
+
+.about-origin__media {
+  aspect-ratio: 4 / 3;
+}
+
+.about-origin__step:first-child .about-origin__media {
+  aspect-ratio: 317 / 420;
+}
+
+.about-origin__media--shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.6) 90%);
+  pointer-events: none;
+}
+
+.about-origin__card {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--az-white);
+}
+
+.about-origin__card-title {
+  font-family: var(--az-font-display);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 1.428rem + 1.31vw, 3rem); /* 28 → 48 */
+  line-height: 1.1;
+}
+
+@media (min-width: 992px) {
+  .about-origin {
+    --about-origin-track: rgba(171, 165, 153, 0.2);
+  }
+
+  .about-origin__pattern {
+    background-size: 222.5px 219.091px;
+  }
+
+  .about-origin__inner {
+    padding-block: 0 clamp(4rem, 6.3vw, 7.5625rem);
+  }
+
+  .about-origin__head {
+    position: relative;
+    margin: 0;
+    padding-block: clamp(3rem, 3.75vw, 4.5rem) clamp(3.5rem, 4.7vw, 5.625rem);
+    text-align: start;
+  }
+
+  .about-origin__head > * {
+    max-width: 688px;
+  }
+
+  .about-origin__text {
+    margin-top: 1.25rem;
+  }
+
+  .about-origin__head::before,
+  .about-origin__head::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    translate: -50% 0;
+    background-color: var(--about-origin-track);
+    pointer-events: none;
+  }
+
+  .about-origin__head::after {
+    background-color: var(--az-green);
+  }
+
+  .about-origin__step {
+    --about-origin-line-x: 50%;
+    display: block;
+    padding: 0;
+  }
+
+  .about-origin__step::before,
+  .about-origin__step:first-child::after {
+    top: 0;
+  }
+
+  .about-origin__step:nth-child(2)::after {
+    height: auto;
+    bottom: calc(50% + 1.75rem);
+  }
+
+  .about-origin__step:last-child::before {
+    height: auto;
+    bottom: calc(50% + 2rem);
+  }
+
+  .about-origin__media {
+    width: var(--about-step-w);
+    margin-left: var(--about-step-x);
+    aspect-ratio: var(--about-step-ratio);
+  }
+
+  .about-origin__step:nth-child(1) { --about-step-w: 33.55%; --about-step-x: 0%; --about-step-ratio: 577 / 498; }
+  .about-origin__step:nth-child(2) { --about-step-w: 32.85%; --about-step-x: 33.55%; --about-step-ratio: 565 / 547; }
+  .about-origin__step:nth-child(3) { --about-step-w: 30.99%; --about-step-x: 66.16%; --about-step-ratio: 533 / 509; }
+  .about-origin__step:nth-child(4) { --about-step-w: 32.38%; --about-step-x: 33.78%; --about-step-ratio: 557 / 391; }
+
+  .about-origin__step:first-child .about-origin__media {
+    aspect-ratio: var(--about-step-ratio);
+  }
+
+  .about-origin__media--shade::after {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 46.777%, rgba(0, 0, 0, 0.5) 95.281%);
+  }
+
+  .about-origin__card {
+    left: 5.03%;
+    right: auto;
+    bottom: 5.8%;
+    width: 86.3%;
+    gap: 0.25rem;
+  }
+
+  .about-origin__year {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    white-space: nowrap;
+    translate: -50% -50%;
+  }
+
+  .about-origin__year::before {
+    display: none;
+  }
+
+  .about-origin__step:nth-child(2) .about-origin__year,
+  .about-origin__step:nth-child(4) .about-origin__year {
+    color: var(--az-white);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Closing CTA (built on .az-intro)
+   Mobile: copy, then two images side by side.
+   ≥992px: copy centred between two full-height side images.
+   -------------------------------------------------------------------------- */
+.about-cta {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 0;
+  color: var(--az-green);
+}
+
+.about-cta__btn {
+  width: 100%;
+}
+
+.about-cta__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 3.125rem;
+}
+
+.about-cta__media {
+  aspect-ratio: 196 / 260;
+}
+
+.about-cta__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 46.777%, rgba(0, 0, 0, 0.5) 95.281%);
+  pointer-events: none;
+}
+
+@media (min-width: 992px) {
+  .about-cta {
+    display: flex;
+    align-items: center;
+    min-height: min(37.08vw, 712px);
+    padding-block: var(--az-section-y-sm);
+  }
+
+  .about-cta__container {
+    position: relative;
+    z-index: 1;
+    padding-inline: calc(23.54% + 3rem);
+  }
+
+  .about-cta__inner {
+    align-items: flex-start;
+  }
+
+  /* Figma leading 91px; trim the half-leading so the gaps match */
+  .about-cta__title {
+    margin-block: -0.21em;
+    line-height: 1.42;
+    text-align: start;
+  }
+
+  .about-cta__btn {
+    width: auto;
+    padding-inline: 1.75rem;
+  }
+
+  .about-cta__gallery {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+  }
+
+  .about-cta__media {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 23.54%;
+    aspect-ratio: auto;
+  }
+
+  .about-cta__media--start {
+    left: 0;
+  }
+
+  .about-cta__media--end {
+    right: 0;
+  }
+}

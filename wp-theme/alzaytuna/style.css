@@ -1,0 +1,16 @@
+/*
+Theme Name:        AlZaytuna Complex
+Theme URI:         https://alzaytunacomplex.ae
+Description:       Custom theme for the AlZaytuna Complex website. Content is managed with Secure Custom Fields (page templates + Site Settings) and forms with Contact Form 7.
+Author:            Eighty Six Media
+Author URI:        https://eightysixmedia.ae
+Version:           1.0.0
+Requires at least: 6.5
+Tested up to:      7.1
+Requires PHP:      8.1
+License:           Proprietary
+Text Domain:       alzaytuna
+Domain Path:       /languages
+*/
+
+/* Styles live in assets/css/ and are enqueued per template by inc/assets.php. */
