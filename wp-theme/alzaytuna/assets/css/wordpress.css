@@ -23,9 +23,14 @@
   top: var(--alz-admin-bar);
 }
 
-.admin-bar .site-nav {
-  top: calc(var(--az-header-h) + var(--alz-admin-bar));
-  height: calc(100dvh - var(--az-header-h) - var(--alz-admin-bar));
+/* Mobile only: the full-screen menu panel is fixed below the header. On
+   desktop the menu is a bar inside the header's flow (components.css),
+   so it needs no offset. */
+@media (max-width: 991.98px) {
+  .admin-bar .site-nav {
+    top: calc(var(--az-header-h) + var(--alz-admin-bar));
+    height: calc(100dvh - var(--az-header-h) - var(--alz-admin-bar));
+  }
 }
 
 html:has(body.admin-bar) {
